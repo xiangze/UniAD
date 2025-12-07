@@ -1,0 +1,1 @@
+docker run --rm --name myruniad -it -v ~:/workspace --runtime=nvidia --gpus all  myuniad:v11  /bin/bash
