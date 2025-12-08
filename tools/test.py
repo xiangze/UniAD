@@ -21,6 +21,7 @@ from mmdet.datasets import replace_ImageToTensor
 import time
 import os.path as osp
 
+
 warnings.filterwarnings("ignore")
 
 def parse_args():
@@ -259,5 +260,6 @@ def main():
 
 if __name__ == '__main__':
     # NOTE: To fix the serialization issue in nuScenes-dev-kit, we adopt this method to skip the pickle steps
-    torch.multiprocessing.set_start_method('fork')
+    torch.multiprocessing.set_start_method('spawn', force=True)
+    #torch.multiprocessing.set_start_method('fork')
     main()
